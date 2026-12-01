@@ -18,6 +18,9 @@
   --shadow:0 1px 2px rgba(16,33,43,.06),0 10px 28px rgba(16,33,43,.07);
   --tile-l:92%; --tile-fg-l:32%; --overlay:rgba(9,20,27,.55);
   --h:215; --s:12%;
+  --cover-bg:#0B4A50; --cover-bg:color-mix(in srgb,var(--brand) 55%,#000);
+  --cover-fg:#FFFFFF; --cover-muted:rgba(255,255,255,.86); --cover-line:rgba(255,255,255,.38);
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
@@ -42,8 +45,8 @@
   color-scheme:dark;
 }
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--font-body);min-height:100%}
+html{-webkit-text-size-adjust:100%;font-size:var(--fs,100%)}
+body{background:var(--bg);color:var(--ink);font:400 1rem/1.5 var(--font-body);min-height:100%}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--surface)}
 svg{flex:none}
 button{font-family:inherit}
@@ -55,17 +58,37 @@ h1,h2,h3{text-wrap:balance}
 :focus-visible{outline:3px solid var(--brand);outline-offset:3px;border-radius:8px}
 h1:focus{outline:none}
 
+/* utility bar */
+.ubar{background:var(--cover-bg);color:var(--cover-muted);font-size:.82rem}
+.ubar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:38px}
+.ubar .ell{letter-spacing:.06em;text-transform:uppercase;font-weight:600;font-size:.74rem}
+.fs{display:flex;gap:6px;flex:none}
+.fs button{min-width:32px;height:26px;border-radius:7px;border:1px solid var(--cover-line);background:transparent;color:var(--cover-fg);font:700 .78rem/1 var(--font-body);cursor:pointer}
+.fs button:hover{background:rgba(255,255,255,.14)}
+.ubar :focus-visible{outline-color:var(--sun)}
+.lockup{display:flex;align-items:center;gap:14px;min-width:0}
+.brand-logo{height:40px;max-width:150px;object-fit:contain;background:#fff;border-radius:8px;padding:3px}
+.brand-logo:not([hidden]) + .logo{padding-left:14px;border-left:1px solid var(--line)}
 /* header */
 .hdr{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
 .hdr .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px}
 .logo{display:flex;align-items:center;gap:10px;font:800 1.4rem/1 var(--font-display);letter-spacing:-.01em;color:var(--ink);text-decoration:none}
 .logo svg{width:34px;height:34px}
+.logo{white-space:nowrap}
 .nav{display:flex;gap:6px}
-.nav a{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;font-weight:600;font-size:.95rem;color:var(--ink);text-decoration:none}
+.nav a{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;font-weight:700;font-size:.8rem;letter-spacing:.07em;text-transform:uppercase;color:var(--ink);text-decoration:none}
 .nav a:hover{background:var(--surface-2)}
 .nav a[aria-current="page"]{background:var(--brand-soft);color:var(--brand)}
-main{padding-block:32px 64px}
-.foot{padding-block:28px 40px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+main{padding-block:0 64px}
+#view-report .wrap,#view-search .wrap{padding-top:32px}
+#banner{margin-top:16px}
+.foot{padding-block:36px 44px;border-top:1px solid var(--line);background:var(--surface);color:var(--muted);font-size:.92rem}
+.foot-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1.2fr);gap:28px}
+.foot b{display:block;margin-bottom:8px;color:var(--ink);font:800 1rem/1.2 var(--font-display)}
+.foot p{margin:0 0 6px}
+.foot a{display:block;color:var(--brand);font-weight:600;text-decoration:none;padding:3px 0}
+.foot a:hover{text-decoration:underline}
+@media (max-width:700px){.foot-grid{grid-template-columns:minmax(0,1fr)}}
 
 /* buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:14px;padding:13px 20px;font:600 1rem/1.2 var(--font-body);cursor:pointer;text-decoration:none;transition:background .15s,box-shadow .15s,transform .15s}
@@ -75,19 +98,33 @@ main{padding-block:32px 64px}
 .btn-ghost:hover{box-shadow:inset 0 0 0 1.5px var(--brand)}
 .btn-lg{padding:16px 24px;font-size:1.05rem}
 .btn[disabled]{opacity:.55;cursor:not-allowed}
-.btn-mini{border:0;border-radius:10px;padding:7px 12px;font:600 .85rem/1 var(--font-body);background:var(--surface);color:var(--ink);box-shadow:var(--shadow);cursor:pointer}
+.btn-mini{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:10px;padding:7px 12px;font:600 .85rem/1 var(--font-body);background:var(--surface);color:var(--ink);box-shadow:var(--shadow);cursor:pointer}
+.btn-mini svg{width:16px;height:16px}
 .spin{width:16px;height:16px;border-radius:50%;border:2.5px solid currentColor;border-right-color:transparent;animation:sp .7s linear infinite}
 @keyframes sp{to{transform:rotate(360deg)}}
 
 /* hero */
-.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:44px;align-items:center;padding-top:8px}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:44px;align-items:center}
+.cover{background:var(--cover-bg);color:var(--cover-fg);padding-block:44px 56px}
+.cover .lede,.cover .stat-line{color:var(--cover-muted)}
+.cover .stat-line b{color:var(--cover-fg)}
+.cover .btn-primary{background:var(--sun);color:var(--on-sun)}
+.cover .btn-primary:hover{background:var(--sun);filter:brightness(.94)}
+.cover .btn-ghost{background:transparent;color:var(--cover-fg);box-shadow:inset 0 0 0 1.5px var(--cover-line)}
+.cover .btn-ghost:hover{box-shadow:inset 0 0 0 1.5px var(--cover-fg)}
+.cover :focus-visible{outline-color:var(--sun)}
+.cover-brand{display:flex;align-items:center;flex-wrap:wrap;gap:14px;margin-bottom:22px}
+.cover-logo{height:64px;max-width:220px;object-fit:contain;background:#fff;border-radius:14px;padding:6px}
+.eyebrow{font:700 .78rem/1.3 var(--font-body);letter-spacing:.14em;text-transform:uppercase;color:var(--cover-muted)}
+.logo-add{border:1.5px dashed var(--cover-line);background:transparent;color:var(--cover-fg);border-radius:10px;padding:8px 12px;font:600 .85rem/1 var(--font-body);cursor:pointer}
+.logo-add:hover{border-color:var(--cover-fg)}
 .hero h1{font:800 clamp(2.6rem,7vw,4.4rem)/1.02 var(--font-display);letter-spacing:-.025em}
 .hl{background:linear-gradient(transparent 64%,var(--sun) 64% 90%,transparent 90%);padding:0 .06em}
 .lede{margin-top:18px;max-width:46ch;font-size:1.15rem;color:var(--muted)}
 .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .stat-line{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px 22px;color:var(--muted);font-size:.95rem;min-height:1.5em}
 .stat-line b{color:var(--ink);font-variant-numeric:tabular-nums}
-.cat-panel{background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:22px;box-shadow:var(--shadow)}
+.cat-panel{color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:22px;box-shadow:var(--shadow)}
 .cat-panel h2{font:800 1.15rem/1.2 var(--font-display)}
 .cat-panel p{color:var(--muted);font-size:.92rem;margin:4px 0 16px}
 .tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
@@ -210,6 +247,14 @@ legend{padding:0;margin-bottom:6px}
 .sk{aspect-ratio:4/5;border-radius:18px;background:var(--surface-2);animation:pulse 1.4s ease-in-out infinite}
 @keyframes pulse{50%{opacity:.55}}
 
+/* item ids and handover */
+.code{display:inline-flex;align-self:flex-start;padding:4px 8px;border-radius:8px;background:var(--surface-2);color:var(--ink);font:700 .78rem/1 var(--mono);letter-spacing:.05em;user-select:all}
+.code.big{font-size:1.35rem;padding:7px 12px;background:var(--surface)}
+.idcard{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border-radius:16px;background:var(--brand-soft);border:1.5px dashed var(--brand)}
+.idcard small{display:block;margin-bottom:6px;color:var(--muted);font-weight:700;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase}
+.handover{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;align-items:start;padding:12px 14px;border-radius:14px;background:var(--surface-2);font-size:.92rem}
+.handover svg{width:20px;height:20px;color:var(--brand);margin-top:1px}
+.handover b{display:block}
 /* modal */
 .overlay{position:fixed;inset:0;z-index:40;background:var(--overlay);display:grid;place-items:center;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
 .dlg{position:relative;width:100%;max-width:820px;max-height:100%;overflow:auto;background:var(--surface);border-radius:24px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);box-shadow:var(--shadow)}
@@ -217,7 +262,7 @@ legend{padding:0;margin-bottom:6px}
 .dlg .media img{object-fit:contain;background:var(--surface-2)}
 .dlg-body{padding:28px 26px;display:grid;gap:14px;align-content:start;min-width:0}
 .dlg-body h2{font:800 1.6rem/1.15 var(--font-display);overflow-wrap:anywhere;padding-right:34px}
-.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;padding-right:44px}
 .tag{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:.8rem;font-weight:700}
 .tag.cat{background:hsl(var(--h) var(--s) var(--tile-l));color:hsl(var(--h) var(--s) var(--tile-fg-l))}
 .tag svg{width:14px;height:14px}
@@ -252,8 +297,12 @@ legend{padding:0;margin-bottom:6px}
   .btn-lg{width:100%}
   .submit-row .btn{width:100%}
 }
+@media (max-width:560px){
+  .nav a.nav-home{display:none}
+  .cover{padding-block:32px 40px}
+}
 @media (max-width:440px){
-  .nav a .i{display:none}
+  .nav a .i,.seg .o .i{display:none}
   .nav a{padding:8px 12px}
   .grid{grid-template-columns:minmax(0,1fr)}
 }
@@ -262,13 +311,25 @@ legend{padding:0;margin-bottom:6px}
 }
 </style>
 
+<div class="ubar"><div class="wrap">
+  <span class="ell">IIM Sambalpur · Campus lost and found</span>
+  <div class="fs" role="group" aria-label="Text size">
+    <button type="button" id="fs-dec" aria-label="Smaller text">A-</button>
+    <button type="button" id="fs-rst" aria-label="Normal text size">A</button>
+    <button type="button" id="fs-inc" aria-label="Larger text">A+</button>
+  </div>
+</div></div>
 <header class="hdr">
   <div class="wrap">
+    <div class="lockup">
+    <img class="brand-logo" id="hdr-logo" alt="IIM Sambalpur logo" hidden>
     <a class="logo" href="#" aria-label="Found it, home">
       <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 6.5A2.5 2.5 0 0 1 7.5 4h7.6a2.5 2.5 0 0 1 1.8.7l9.4 9.4a2.5 2.5 0 0 1 0 3.5l-7.8 7.8a2.5 2.5 0 0 1-3.5 0l-9.4-9.4a2.5 2.5 0 0 1-.7-1.8z" fill="var(--brand)"/><circle cx="10.6" cy="10.6" r="2.1" fill="var(--surface)"/><path d="m14.2 18.4 2.8 2.8 5.4-5.8" fill="none" stroke="var(--on-brand)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       Found it
     </a>
+    </div>
     <nav class="nav" aria-label="Main">
+      <a href="#" id="nav-home" class="nav-home">Home</a>
       <a href="#report" id="nav-report"><span class="i" data-icon="camera"></span>Report</a>
       <a href="#search" id="nav-search"><span class="i" data-icon="search"></span>Search</a>
     </nav>
@@ -280,9 +341,15 @@ legend{padding:0;margin-bottom:6px}
 
   <!-- HOME -->
   <section id="view-home">
-    <div class="wrap">
+    <div class="cover"><div class="wrap">
       <div class="hero">
         <div>
+          <div class="cover-brand">
+            <img class="cover-logo" id="cover-logo" alt="IIM Sambalpur logo" hidden>
+            <span class="eyebrow">For IIM Sambalpur students</span>
+            <button type="button" class="logo-add" id="logo-add" hidden>Add your logo</button>
+            <input type="file" id="logo-file" accept="image/png,image/jpeg,image/svg+xml,image/webp" hidden>
+          </div>
           <h1>Lost it? <span class="hl">Found it.</span></h1>
           <p class="lede">The campus lost and found, online. Post a photo of something you found or lost, or search what others have picked up.</p>
           <div class="actions">
@@ -297,7 +364,9 @@ legend{padding:0;margin-bottom:6px}
           <div class="tiles" id="tiles"></div>
         </div>
       </div>
+    </div></div>
 
+    <div class="wrap">
       <div class="section">
         <div class="section-head">
           <h2>Just posted</h2>
@@ -309,9 +378,9 @@ legend{padding:0;margin-bottom:6px}
       <div class="section">
         <div class="section-head"><h2>How it works</h2></div>
         <div class="steps">
-          <div class="step"><div class="step-n">1</div><h3>Post it</h3><p>Add a photo, a short caption, and where it was found or lost.</p></div>
+          <div class="step"><div class="step-n">1</div><h3>Post it</h3><p>Add a photo, a short caption, and where it was found or lost. Every post gets its own Item ID.</p></div>
           <div class="step"><div class="step-n">2</div><h3>Find it</h3><p>Search by word or browse by category. Found and lost items sit side by side.</p></div>
-          <div class="step"><div class="step-n">3</div><h3>Close it</h3><p>When an item is back with its owner, mark it as returned so nobody keeps wondering.</p></div>
+          <div class="step"><div class="step-n">3</div><h3>Collect it</h3><p>Go to the pickup point and quote the Item ID. Staff ask you to describe the item and show your college ID before handing it over.</p></div>
         </div>
       </div>
     </div>
@@ -359,6 +428,7 @@ legend{padding:0;margin-bottom:6px}
               <label class="lbl" for="cap">Caption</label>
               <input class="input" id="cap" maxlength="80" autocomplete="off" placeholder="Black earbuds in a white charging case">
               <p class="err" id="e-cap" role="alert"></p>
+              <p class="hint" id="cap-h"></p>
             </div>
 
             <fieldset>
@@ -386,7 +456,7 @@ legend{padding:0;margin-bottom:6px}
             </div>
 
             <div class="field">
-              <label class="lbl" for="note" id="note-l">Where can the owner collect it? <span class="opt">(optional)</span></label>
+              <label class="lbl" for="note" id="note-l">Where is it being kept? <span class="opt">(optional)</span></label>
               <input class="input" id="note" maxlength="120" autocomplete="off" placeholder="Handed in at the security desk">
               <p class="hint" id="note-h">A place on campus works better than a phone number on a public page.</p>
             </div>
@@ -405,7 +475,12 @@ legend{padding:0;margin-bottom:6px}
           <div>
             <div class="done-ico"><span class="i" data-icon="check"></span></div>
             <h2>Your post is live</h2>
-            <p class="sub">Anyone searching the board can find it now. When the item is back with its owner, open the post and mark it as returned.</p>
+            <p class="sub">Anyone searching the board can find it now. Note down this Item ID. It is how staff match the item to its owner at handover.</p>
+            <div class="idcard" style="margin-top:16px">
+              <div><small>Your Item ID</small><span class="code big" id="done-id"></span></div>
+              <button type="button" class="btn-mini" id="copy-id"><span class="i" data-icon="copy"></span>Copy</button>
+            </div>
+            <div class="handover" style="margin-top:12px"><span class="i" data-icon="shield"></span><div><b>At handover</b>The person collecting it quotes this ID, describes the item and shows a college ID. Staff check before they hand it over.</div></div>
             <div class="actions">
               <a class="btn btn-primary" href="#search"><span class="i" data-icon="search"></span>Go to search</a>
               <button class="btn btn-ghost" type="button" id="again"><span class="i" data-icon="plus"></span>Report another</button>
@@ -445,7 +520,13 @@ legend{padding:0;margin-bottom:6px}
   </section>
 </main>
 
-<footer class="foot"><div class="wrap">Found it · the campus lost and found. Be kind, and return what you find.</div></footer>
+<footer class="foot"><div class="wrap">
+  <div class="foot-grid">
+    <div><b>Found it</b><p>The lost and found for IIM Sambalpur, Sambalpur, Odisha.</p><p>A student-run project. It is not an official service of the institute.</p></div>
+    <div><b>Quick links</b><a href="#report">Report an item</a><a href="#search">Search items</a></div>
+    <div><b>At handover</b><p>Quote the Item ID, describe the item and show your college ID. Staff check before they hand it over.</p></div>
+  </div>
+</div></footer>
 
 <div class="overlay" id="overlay" hidden>
   <div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-label="Item details"></div>
@@ -477,7 +558,9 @@ var ICONS={
   arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',
   trash:'<path d="M5 7h14M10 7V4.5h4V7M7 7l1 13h8l1-13"/>',
   undo:'<path d="M9 6 4 11l5 5"/><path d="M4 11h9a6 6 0 0 1 0 9h-3"/>',
-  plus:'<path d="M12 5v14M5 12h14"/>'
+  plus:'<path d="M12 5v14M5 12h14"/>',
+  copy:'<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/>',
+  shield:'<path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6z"/><path d="m9 12 2.2 2.2L15 10"/>'
 };
 function svg(name,cls){
   var t=document.createElement('template');
@@ -523,7 +606,7 @@ function catOf(id){ for(var i=0;i<CATS.length;i++) if(CATS[i].id===id) return CA
 
 var S={
   items:[], loaded:false, slow:false, error:'', mode:'connecting',
-  db:null, assets:null, userId:null, canWrite:null, canEdit:false,
+  db:null, assets:null, userId:null, canWrite:null, canEdit:false, logoId:'',
   f:{q:'',kind:'all',cat:'all',showReturned:false}, openId:null
 };
 var F={file:null,preview:null,busy:false};
@@ -547,6 +630,23 @@ function photoSrc(it){
 }
 function sortedItems(){ return S.items.slice().sort(function(a,b){ return (b.createdAt||0)-(a.createdAt||0); }); }
 
+/* ---------- item ids ---------- */
+var CODE_CHARS='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+function codeOf(it){ return it.code||it.id; }
+function genCode(){
+  var a=new Uint8Array(6), s='FI-', i;
+  if(window.crypto&&window.crypto.getRandomValues) window.crypto.getRandomValues(a);
+  else for(i=0;i<6;i++) a[i]=Math.floor(Math.random()*256);
+  for(i=0;i<6;i++) s+=CODE_CHARS.charAt(a[i]%CODE_CHARS.length);
+  return s;
+}
+function codeTaken(c){ return S.items.some(function(x){ return codeOf(x)===c; }); }
+function copyText(t){
+  function fail(){ toast('Select the ID and copy it.'); }
+  if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(function(){ toast('Copied '+t); },fail); else fail();
+}
+function mayManage(it){ return !S.db||S.canEdit||!it.by||(!!S.userId&&it.by===S.userId); }
+
 /* ---------- storage layer: shared database, or in-memory preview ---------- */
 function samples(){
   function d(n){ return isoOf(new Date(Date.now()-n*864e5)); }
@@ -562,8 +662,19 @@ function samples(){
   ];
 }
 function addItem(data){
-  if(S.db) return S.db.collection('items').add(data).then(function(r){ return r.id; });
-  var id='local-'+Date.now(); var it=Object.assign({},data,{id:id}); S.items.unshift(it); renderData(); return Promise.resolve(id);
+  var tries=0;
+  function attempt(){
+    var code=genCode(); tries++;
+    if(codeTaken(code)&&tries<8) return attempt();
+    data.code=code;
+    if(!S.db){ S.items.unshift(Object.assign({},data,{id:code})); renderData(); return Promise.resolve(code); }
+    var ref=S.db.collection('items').doc(code);
+    return ref.get().then(function(snap){
+      if(snap.exists&&tries<8) return attempt();
+      return ref.set(data).then(function(){ return code; });
+    });
+  }
+  return attempt();
 }
 function patchItem(id,patch){
   if(S.db) return S.db.collection('items').doc(id).update(patch);
@@ -603,7 +714,8 @@ function card(it){
   var body=h('span',{class:'card-body'},
     h('span',{class:'cap'},it.caption||'Untitled item'),
     h('span',{class:'meta'},svg('pin','mi'),h('span',{class:'ell'},it.location||'Location not given')),
-    h('span',{class:'meta'},svg('cal','mi'),h('span',null,relDay(it.date)),it.sample?h('span',{class:'ex'},'Example'):null)
+    h('span',{class:'meta'},svg('cal','mi'),h('span',null,relDay(it.date)),it.sample?h('span',{class:'ex'},'Example'):null),
+    h('span',{class:'code'},codeOf(it))
   );
   return h('button',{type:'button',class:'card'+(done?' done':''),onclick:function(){ openItem(it.id); }},m,body);
 }
@@ -659,7 +771,7 @@ function buildChips(){
 }
 function matches(it,tokens){
   var cat=catOf(it.category);
-  var hay=[it.caption,it.location,it.note,cat.name,cat.short,it.kind].join(' ').toLowerCase();
+  var hay=[it.caption,it.location,it.note,cat.name,cat.short,it.kind,codeOf(it)].join(' ').toLowerCase();
   for(var i=0;i<tokens.length;i++) if(hay.indexOf(tokens[i])<0) return false;
   return true;
 }
@@ -723,7 +835,7 @@ function closeModal(){
 }
 function fact(icon,label,value){ return h('div',{class:'fact'},svg(icon),h('div',null,h('small',null,label),h('span',null,value))); }
 function mayWrite(){ return S.canWrite!==false; }
-function mayDelete(it){ return !S.db||S.canEdit||(S.userId&&it.by===S.userId); }
+function mayDelete(it){ return mayManage(it); }
 function renderModal(){
   var dlg=$('dlg'); var it=null;
   for(var i=0;i<S.items.length;i++) if(S.items[i].id===S.openId) it=S.items[i];
@@ -744,7 +856,7 @@ function renderModal(){
   );
   var actions=h('div',{class:'dlg-actions'});
   if(done) actions.appendChild(h('div',{class:'back-ok'},'This item is back with its owner.'));
-  if(mayWrite()){
+  if(mayWrite()&&mayManage(it)){
     var b=h('button',{type:'button',class:'btn '+(done?'btn-ghost':'btn-primary'),onclick:function(ev){
       var btn=ev.currentTarget; btn.disabled=true;
       patchItem(it.id,done?{status:'open',returnedAt:null}:{status:'returned',returnedAt:Date.now()})
@@ -762,7 +874,16 @@ function renderModal(){
     }},svg('trash'),h('span',null,'Delete post'));
     actions.appendChild(del);
   }
-  var body=h('div',{class:'dlg-body'},tags,h('h2',null,it.caption||'Untitled item'),facts,actions);
+  var code=codeOf(it);
+  var idrow=h('div',{class:'idcard'},
+    h('div',null,h('small',null,'Item ID'),h('span',{class:'code big'},code)),
+    h('button',{type:'button',class:'btn-mini',onclick:function(){ copyText(code); }},svg('copy'),'Copy'));
+  var hand=h('div',{class:'handover'},svg('shield'),h('div',null,h('b',null,'At handover'),
+    done?'This item has already been handed over.'
+    :(it.kind==='lost'
+      ?'Found this item? Take it to the pickup point and quote this Item ID so staff can match it to the owner.'
+      :'To collect it, go to the pickup point and quote this Item ID. Staff ask you to describe the item and show your college ID before they hand it over.')));
+  var body=h('div',{class:'dlg-body'},tags,h('h2',null,it.caption||'Untitled item'),idrow,facts,hand,actions);
   var x=h('button',{type:'button',class:'x','aria-label':'Close',onclick:closeModal},svg('x'));
   dlg.appendChild(x); dlg.appendChild(m); dlg.appendChild(body);
 }
@@ -782,9 +903,10 @@ function syncKind(){
   var lost=kindNow()==='lost';
   $('loc-l').textContent=lost?'Where did you lose it?':'Where did you find it?';
   $('date-l').textContent=lost?'Date lost':'Date found';
-  $('note-l').childNodes[0].nodeValue=lost?'How can people reach you? ':'Where can the owner collect it? ';
+  $('note-l').childNodes[0].nodeValue=lost?'How can people reach you? ':'Where is it being kept? ';
   $('note').placeholder=lost?'Hostel notice board, or the security desk':'Handed in at the security desk';
-  $('note-h').textContent=lost?'A place on campus works better than a phone number on a public page.':'A place on campus works better than a phone number on a public page.';
+  $('note-h').textContent=lost?'A place on campus works better than a phone number on a public page.':'Name the pickup point on campus, for example the security desk.';
+  $('cap-h').textContent=lost?'Describe what it looks like so the right person recognises it.':'Keep one detail back, such as the lock-screen wallpaper or what is inside. Staff ask for it at handover.';
   $('submit-t').textContent='Post it';
 }
 function setErr(id,msg,inputId){
@@ -867,8 +989,8 @@ function submitForm(e){
     if(ph&&ph.id) data.photoId=ph.id;
     if(ph&&ph.data) data.photoData=ph.data;
     return addItem(data);
-  }).then(function(){
-    showDone(data);
+  }).then(function(code){
+    showDone(data,code);
   }).catch(function(err){
     var code=err&&err.code;
     if(err&&err.message==='photo_too_big') setErr('e-photo','This photo could not be shrunk enough. Try a different one.');
@@ -877,7 +999,8 @@ function submitForm(e){
     else toast('Could not post right now. Please try again.');
   }).then(function(){ setBusy(false); });
 }
-function showDone(data){
+function showDone(data,code){
+  $('done-id').textContent=code||data.code||'';
   var c=$('done-card'); c.textContent='';
   var it=Object.assign({},data,{id:'preview',_pv:F.preview||''});
   c.appendChild(card(it)); c.firstChild.disabled=true; c.firstChild.style.cursor='default';
@@ -895,7 +1018,7 @@ function route(){
   var r=location.hash.replace('#','');
   var v=(r==='report'||r==='search')?r:'home';
   ['home','report','search'].forEach(function(n){ $('view-'+n).hidden=(n!==v); });
-  ['report','search'].forEach(function(n){ var a=$('nav-'+n); if(n===v) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
+  ['home','report','search'].forEach(function(n){ var a=$('nav-'+n); if(n===v) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
   if(S.openId) closeModal();
   if(v==='search'){ syncFilters(); renderSearch(); }
   if(v==='home') renderHome();
@@ -912,12 +1035,30 @@ function refreshPerms(){
   var nw=S.canWrite===false;
   $('nowrite').hidden=!nw;
   $('submit').disabled=F.busy||nw;
+  renderBrand();
   if(S.openId) renderModal();
 }
 
+/* ---------- branding and text size ---------- */
+function renderBrand(){
+  var src=S.logoId?'/_blob/'+S.logoId:'';
+  ['hdr-logo','cover-logo'].forEach(function(id){
+    var im=$(id);
+    if(src){ im.hidden=false; if(im.getAttribute('src')!==src) im.src=src; } else { im.hidden=true; im.removeAttribute('src'); }
+  });
+  var b=$('logo-add'); b.hidden=!(S.db&&S.assets&&S.canEdit); b.textContent=S.logoId?'Change logo':'Add your logo';
+}
+var FS=[90,100,112,125], fsI=1;
+function applyFs(){
+  document.documentElement.style.setProperty('--fs',FS[fsI]+'%');
+  try{ localStorage.setItem('fi-fs',String(fsI)); }catch(e){}
+}
+function loadFs(){ try{ var v=localStorage.getItem('fi-fs'); if(v!==null&&FS[+v]) fsI=+v; }catch(e){} applyFs(); }
+
 /* ---------- boot ---------- */
 function startLocal(){
-  S.mode='local'; S.items=samples(); S.loaded=true;
+  var codes=['FI-4K7P2M','FI-9T3WQ6','FI-H6D8XN','FI-C2R5VJ','FI-M8B4ZE','FI-Q7A3YK','FI-E5N9GT'];
+  S.mode='local'; S.items=samples().map(function(x,i){ x.code=codes[i]; return x; }); S.loaded=true;
   setBanner('Preview mode: the items below are examples, and anything you post stays on this screen only.');
   renderData();
 }
@@ -928,13 +1069,16 @@ function boot(){
   c.use('db').then(function(db){
     if(!db){ clearTimeout(slowT); startLocal(); return; }
     S.db=db; S.mode='live';
+    db.doc('site/branding').onSnapshot(function(s){
+      S.logoId=(s.exists&&s.data().logoId)||''; renderBrand();
+    },function(){});
     db.collection('items').orderBy('createdAt','desc').limit(500).onSnapshot(function(snap){
       S.items=snap.docs.map(function(d){ return Object.assign({},d.data(),{id:d.id}); });
       S.loaded=true; S.error=''; clearTimeout(slowT); renderData();
     },function(err){
       S.loaded=true; S.error=(err&&err.code)||'error'; clearTimeout(slowT); renderData();
     });
-    c.use('assets').then(function(a){ S.assets=a||null; }).catch(function(){});
+    c.use('assets').then(function(a){ S.assets=a||null; renderBrand(); }).catch(function(){});
     c.use('user').then(function(u){
       if(!u) return;
       return Promise.all([u.id(),u.can('data.write'),u.canEdit()]).then(function(r){ S.userId=r[0]; S.canWrite=r[1]; S.canEdit=r[2]; refreshPerms(); });
@@ -968,6 +1112,20 @@ function init(){
       if(e.shiftKey&&(a===first||!$('dlg').contains(a))){ e.preventDefault(); last.focus(); }
       else if(!e.shiftKey&&(a===last||!$('dlg').contains(a))){ e.preventDefault(); first.focus(); }
     }
+  });
+  loadFs();
+  $('fs-dec').addEventListener('click',function(){ fsI=Math.max(0,fsI-1); applyFs(); });
+  $('fs-rst').addEventListener('click',function(){ fsI=1; applyFs(); });
+  $('fs-inc').addEventListener('click',function(){ fsI=Math.min(FS.length-1,fsI+1); applyFs(); });
+  ['hdr-logo','cover-logo'].forEach(function(id){ $(id).addEventListener('error',function(){ $(id).hidden=true; }); });
+  $('copy-id').addEventListener('click',function(){ copyText($('done-id').textContent); });
+  $('logo-add').addEventListener('click',function(){ $('logo-file').click(); });
+  $('logo-file').addEventListener('change',function(e){
+    var f=e.target.files&&e.target.files[0]; e.target.value='';
+    if(!f||!S.assets||!S.db) return;
+    S.assets.upload(f).then(function(r){ return S.db.doc('site/branding').set({logoId:r.id,updatedAt:Date.now()}); })
+      .then(function(){ toast('Logo saved.'); })
+      .catch(function(){ toast('Could not save the logo. Try a PNG, JPG or SVG under 2 MB.'); });
   });
   window.addEventListener('hashchange',route);
   window.addEventListener('beforeunload',function(){ if(F.preview) URL.revokeObjectURL(F.preview); });
